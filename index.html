@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Магазин игр для Nintendo Switch</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1><i class="fas fa-gamepad"></i> Магазин Nintendo Switch</h1>
+            <div class="cart-icon">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="products-section">
+            <div class="section-header">
+                <h2>Игры для Nintendo Switch</h2>
+                <button id="add-product-btn" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Добавить игру
+                </button>
+            </div>
+            
+            <div id="products-grid" class="products-grid">
+                <!-- Товары будут загружены через JavaScript -->
+            </div>
+        </section>
+
+        <aside class="cart-section">
+            <h2>Корзина</h2>
+            <div id="cart-items" class="cart-items">
+                <!-- Товары в корзине будут загружены через JavaScript -->
+            </div>
+            <div class="cart-summary">
+                <div class="promo-section">
+                    <input type="text" id="promo-code" placeholder="Введите промокод">
+                    <button id="apply-promo" class="btn btn-secondary">Применить</button>
+                </div>
+                <div class="cart-total">
+                    <span>Итого:</span>
+                    <span id="cart-total">0 руб.</span>
+                </div>
+                <div id="discount-info" class="discount-info hidden">
+                    <span>Скидка:</span>
+                    <span id="discount-amount">0 руб.</span>
+                </div>
+                <div class="final-total">
+                    <span>К оплате:</span>
+                    <span id="final-total">0 руб.</span>
+                </div>
+                <button id="checkout-btn" class="btn btn-checkout" disabled>
+                    <i class="fas fa-credit-card"></i> Оплатить
+                </button>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Модальное окно для добавления/редактирования товара -->
+    <div id="product-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Добавить новую игру</h3>
+                <button id="close-modal" class="close-btn">&times;</button>
+            </div>
+            <form id="product-form">
+                <input type="hidden" id="product-id">
+                <div class="form-group">
+                    <label for="product-name">Название игры:</label>
+                    <input type="text" id="product-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="product-price">Цена (руб.):</label>
+                    <input type="number" id="product-price" min="0" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="product-image">URL изображения:</label>
+                    <input type="url" id="product-image" required>
+                </div>
+                <div class="form-group">
+                    <label for="product-description">Описание:</label>
+                    <textarea id="product-description" rows="3"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Сохранить</button>
+                    <button type="button" id="cancel-modal" class="btn btn-secondary">Отмена</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/modules/products1.js"></script>
+    <script src="../js/modules/cart.js"></script>
+    <script src="../js/script.js"></script>
+</body>
+</html>
